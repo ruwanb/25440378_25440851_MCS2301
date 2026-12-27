@@ -55,7 +55,7 @@ class Parser:
     def parse_expr(self) -> Node:
         # TODO: implement your grammar, starting from the lowest-precedence
         # level (let / if / fun, then or, and, not, comparison, ...).
-        return self.parse_and()          # temporary: will change later
+        return self.parse_or()          # temporary: will change later
 
     def parse_add(self) -> Node:
         left = self.parse_mul()
@@ -93,7 +93,22 @@ class Parser:
             right    = self.parse_not()
             left     = BinOp(op, left, right)
         return left
-        
+
+    def parse_xor(self) -> Node:
+            left = self.parse_and()
+            while self.check("KEYWORD", "xor"):
+                op = self.advance().value
+                right    = self.parse_and()
+                left     = BinOp(op, left, right)
+            return left
+
+    def parse_or(self) -> Node:
+            left = self.parse_xor()
+            while self.check("KEYWORD", "or"):
+                op = self.advance().value
+                right    = self.parse_xor()
+                left     = BinOp(op, left, right)
+            return left 
 
     def parse_compare(self) -> Node:
         left = self.parse_add()
