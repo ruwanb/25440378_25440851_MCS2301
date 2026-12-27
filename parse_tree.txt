@@ -1,0 +1,3 @@
+[Expr [Or [Xor [And [Not [Compare [Add [Add [Add [Mul [Pow [Atom '2'] '^' [Pow [Atom '3'] '^' [Pow [Atom '2']]]]]] '-' [Mul [Pow [Atom '4']]]] '-' [Mul [Mul [Pow [Atom '1']]] '*' [Pow [Atom '8']]]]]]]]]]
+[Expr [Or [Or [Xor [And [Not [Compare [Add [Mul [Pow [Atom 'true']]]]]]]]] 'or' [Xor [Xor [And F]] 'xor' [And [And [Not [Compare [Add [Mul [Pow [Atom 'true']]]]]]] 'and' [Not [Compare [Add [Mul [Pow [Atom 'false']]]]]]]]]]
+[Expr [Or [Xor [And [Not [Compare [Add [Add [Mul [Mul [Mul [Pow [Atom '7']]] '%' [Pow [Atom '3']]] '*' [Pow [Atom '2']]]] '+' [Mul [Pow [Atom '1']]]]]]]]]]
