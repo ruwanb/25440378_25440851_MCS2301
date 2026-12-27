@@ -55,7 +55,7 @@ class Parser:
     def parse_expr(self) -> Node:
         # TODO: implement your grammar, starting from the lowest-precedence
         # level (let / if / fun, then or, and, not, comparison, ...).
-        return self.parse_add()          # temporary: will change later
+        return self.parse_compare()          # temporary: will change later
 
     def parse_add(self) -> Node:
         left = self.parse_mul()
@@ -78,6 +78,14 @@ class Parser:
         if self.check("OP", "^"):
             op = self.advance().value
             right = self.parse_pow()          
+            return BinOp(op, left, right)
+        return left
+
+    def parse_compare(self) -> Node:
+        left = self.parse_add()
+        if self.check("OP", "<") or self.check("OP", "=="):
+            op = self.advance().value
+            right = self.parse_add()
             return BinOp(op, left, right)
         return left
 
