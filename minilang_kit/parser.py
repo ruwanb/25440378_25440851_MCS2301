@@ -5,7 +5,7 @@ in the required format. Write one parse_... method per nonterminal of your
 grammar (grammar.ebnf), and rewrite left-recursive rules as loops
 (left-associative) or right recursion (right-associative).
 """
-from .ast_nodes import Node, Num, BinOp, Bool, Var, Call, Not
+from .ast_nodes import Node, Num, BinOp, Bool, Var, Call, Not, Let, If, FunDef
 from .errors import ParseError
 from .lexer import Token, tokenize
 
@@ -55,7 +55,38 @@ class Parser:
     def parse_expr(self) -> Node:
         # TODO: implement your grammar, starting from the lowest-precedence
         # level (let / if / fun, then or, and, not, comparison, ...).
-        return self.parse_or()          # temporary: will change later
+        # Let
+            if self.match("KEYWORD", "let"):
+                if self.match("KEYWORD", "fun"):
+                        name = self.expect("IDENT").value
+                        self.expect("OP", "(")
+                        param = self.expect("IDENT").value
+                        self.expect("OP", ")")
+                        self.expect("OP", "=")
+                        value = self.parse_expr()
+                        self.expect("KEYWORD", "in")
+                        body = self.parse_expr()
+                        return FunDef(name, param, value, body)
+
+                name = self.expect("IDENT").value
+                self.expect("OP","=")
+                value = self.parse_expr()
+                self.expect("KEYWORD", "in")
+                body = self.parse_expr()
+                return Let(name, value, body)
+
+            # If
+            if self.match("KEYWORD", "if"):
+                cond = self.parse_expr()
+                self.expect("KEYWORD", "then")
+                then_branch = self.parse_expr()
+                self.expect("KEYWORD", "else")
+                else_branch = self.parse_expr()
+                return If(cond, then_branch, else_branch)
+
+            # let FunDef
+            
+            return self.parse_or()          # temporary: will change later
 
     def parse_add(self) -> Node:
         left = self.parse_mul()
