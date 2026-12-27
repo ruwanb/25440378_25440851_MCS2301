@@ -66,11 +66,19 @@ class Parser:
         return left
 
     def parse_mul(self) -> Node:
-        left = self.parse_atom()
+        left = self.parse_pow()
         while self.check("OP", "*") or self.check("OP", "/") or self.check("OP", "%"):
             op = self.advance().value
-            right    = self.parse_atom()
+            right    = self.parse_pow()
             left     = BinOp(op, left, right)
+        return left
+
+    def parse_pow(self) -> Node:
+        left = self.parse_atom()
+        if self.check("OP", "^"):
+            op = self.advance().value
+            right = self.parse_pow()          
+            return BinOp(op, left, right)
         return left
 
     def parse_atom(self) -> Node:
