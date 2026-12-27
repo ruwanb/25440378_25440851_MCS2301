@@ -1,0 +1,22 @@
+(* MiniLang grammar: d1 = 8, d2 = 1. Lowest precedence first. *)
+
+Expr    = "let" Ident "=" Expr "in" Expr
+        | "let" "fun" Ident "(" Ident ")" "=" Expr "in" Expr
+        | "if" Expr "then" Expr "else" Expr
+        | Or ;
+
+Or      = Or "or" Xor | Xor ;
+Xor     = Xor "xor" And | And ;
+And     =  And "and" Not | Not;
+Not     = "not" Not | Compare ;
+Compare = Add "<" Add | Add "==" Add | Add ;
+Add     = Add "+" Mul | Add "-" Mul | Mul ;
+Mul     = Mul "*" Pow | Mul "/" Pow | Mul "%" Pow | Pow ;
+Pow     = Atom "^" Pow | Atom ;
+Atom    = Number | "true" | "false" | Ident
+        | Ident "(" Expr ")" | "(" Expr ")" ;
+
+Number  = Digit { Digit } ;
+Ident   = Letter { Letter | Digit | "_" } ;   (* but not a keyword *)
+Digit   = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+Letter  = "a" | ... | "z" | "A" | ... | "Z" ;
