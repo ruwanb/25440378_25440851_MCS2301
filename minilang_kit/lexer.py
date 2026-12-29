@@ -19,7 +19,7 @@ from .errors import ParseError
 KEYWORDS = {"let", "in", "fun", "if", "then", "else", "true", "false",
             "and", "or", "not"}
 
-# Add 'xor' (variant 3/8) or 'max' (variant 2/7) here if you need it.
+# Variant 3/8 needs 'xor' as a keyword.
 VARIANT_KEYWORDS: set[str] = {"xor"}
 
 # Longest operators first, so '<=' is not read as '<' followed by '='.
