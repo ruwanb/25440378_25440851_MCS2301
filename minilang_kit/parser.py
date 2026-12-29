@@ -1,9 +1,9 @@
-"""Recursive-descent parser for MiniLang (Task 2) - TO BE WRITTEN.
+"""Recursive-descent parser for MiniLang (Task 2).
 
-The helper methods below handle the token stream and produce parse errors
-in the required format. Write one parse_... method per nonterminal of your
-grammar (grammar.ebnf), and rewrite left-recursive rules as loops
-(left-associative) or right recursion (right-associative).
+The helper methods handle the token stream and produce parse errors in the
+required format. There is one parse_... method per nonterminal of the grammar
+(grammar.ebnf). The left-recursive rules (Or, Xor, And, Add, Mul) are written
+as loops; Pow and Not are right-recursive and call themselves.
 """
 from .ast_nodes import Node, Num, BinOp, Bool, Var, Call, Not, Let, If, FunDef
 from .errors import ParseError
@@ -53,9 +53,7 @@ class Parser:
         return node
 
     def parse_expr(self) -> Node:
-        # TODO: implement your grammar, starting from the lowest-precedence
-        # level (let / if / fun, then or, and, not, comparison, ...).
-        # Let
+            # Let and let fun
             if self.match("KEYWORD", "let"):
                 if self.match("KEYWORD", "fun"):
                         name = self.expect("IDENT").value
@@ -84,9 +82,7 @@ class Parser:
                 else_branch = self.parse_expr()
                 return If(cond, then_branch, else_branch)
 
-            # let FunDef
-            
-            return self.parse_or()          # temporary: will change later
+            return self.parse_or()
 
     def parse_add(self) -> Node:
         left = self.parse_mul()
