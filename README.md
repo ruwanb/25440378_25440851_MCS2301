@@ -11,7 +11,7 @@ d1 = 8, d2 = 1
 - Construct B: `%`
 
 ## Video
-YouTube: (https://youtu.be/QCVzfE_GJ8Y)
+YouTube: https://youtu.be/u6ph7HspyiM
 
 ## Requirements
 Python 3.10 or later, standard library only
